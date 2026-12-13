@@ -1,37 +1,34 @@
-# Image Optimizer & Metadata Cleaner (`image-optimizer-cleaner`)
+A comprehensive toolkit and skill designed for the complete and permanent removal of AI-generated image metadata, stripping of C2PA digital signatures (Content Credentials), purging of generation prompts and model parameters, scrubbing of metadata footprints (EXIF, XMP, IPTC), and optimized web compression (WebP / JPEG).
 
-مجموعه ابزار و اسکیل جامع جهت حذف کامل و قطعی متادیتای تصاویر هوش مصنوعی، پاک‌سازی امضاهای دیجیتال C2PA (Content Credentials)، حذف داده‌های پرامپت و پارامترهای تولید، پاک‌سازی ردپای متادیتا (EXIF, XMP, IPTC) و فشرده‌سازی بهینه وب (WebP / JPEG).
+Author & Developer: Hossein Sadeghi
+Designer: milanstudio
+Support, Updates & Telegram Channel: milanstudio_net
 
-**نویسنده و توسعه‌دهنده:** حسین صادقی (Hossein Sadeghi)  
-**طراح:** milanstudio  
-**پشتیبانی، آپدیت و کانال تلگرام:** [milanstudio_net](https://t.me/milanstudio_net)
+Core Objectives & Key Features
+EXIF, XMP, and IPTC Metadata Scrubbing:
+Complete removal of all tags identifying the tool, software, camera profile, or model used to generate or edit the image.
 
----
+C2PA (Content Credentials) Elimination:
+Stripping of manifest digital signatures and standard certificates defined by the Coalition for Content Provenance and Authenticity used by platforms to tag AI-generated imagery (purging JUMBF blocks in JPEG, PNG, and WebP).
 
-## اهداف و ویژگی‌های اصلی
+Prompt and Technical Parameter Purging from Headers:
+Stripping textual chunks (tEXt, zTXt, iTXt in PNG, APP1 through APP15 markers in JPEG, and metadata chunks in WebP) containing raw prompts, negative prompts, Seed, model name, Sampler, CFG Scale, base dimensions, and model hashes (applicable to Midjourney, Stable Diffusion, DALL-E, ComfyUI, and Adobe Firefly).
 
-1. **حذف متادیتای EXIF، XMP و IPTC:**  
-   پاک‌سازی کلیه تگ‌هایی که نشان می‌دهند عکس با چه ابزار، نرم‌افزار، دوربین یا مدلی ساخته یا ویرایش شده است.
-2. **حذف کدهای C2PA (Content Credentials):**  
-   حذف امضاهای دیجیتال مانیفست و گواهی‌نامه‌های استاندارد Coalition for Content Provenance and Authenticity که پلتفرم‌ها برای برچسب‌گذاری عکس‌های ساخته‌شده با AI تزریق می‌کنند (بلوک‌های JUMBF در JPEG/PNG/WebP).
-3. **پاک‌سازی پرامپت و مشخصات فنی از هدرها:**  
-   حذف چانک‌های متنی (`tEXt`، `zTXt`، `iTXt` در PNG، مارکرهای APP1 تا APP15 در JPEG و تکه‌های متادیتا در WebP) شامل پرامپت خام، پرامپت منفی، Seed، نام مدل، Sampler، CFG Scale، ابعاد اولیه و هش مدل (مربوط به Midjourney, Stable Diffusion, DALL-E, ComfyUI, Adobe Firefly).
-4. **جلوگیری از واترمارک ظاهری (Visual Watermark Prevention):**  
-   ارائه پرامپت‌ها و ساختار نگارش دستور به هوش مصنوعی جهت جلوگیری از تولید هرگونه لوگو، متن گوشه‌ای، نشانگر AI، مهر تاریخ یا امضای پیکسلی در حاشیه‌های تصویر.
-5. **بازسازی بیت‌مپ خالص (Pure Raster Pixel Re-encoding):**  
-   اسکریپت پایتون تصویر را مستقیماً به پیکسل‌های خام (Raw RGBA/RGB) دی‌کد کرده و بدون انتقال حتی یک بایت از کانتینر یا متادیتای قبلی، مجدداً در فایل جدید فشرده و بازنویسی می‌کند.
-6. **فشرده‌سازی هوشمند و استانداردسازی ابعاد وب:**  
-   - حداکثر بعد (Max Edge): 1200px (قابل تنظیم)
-   - تصاویر محتوا/بلاگ: کمتر از 150KB
-   - بنر و هدر: کمتر از 250KB
-   - تصاویر بندانگشتی (Thumbnail): کمتر از 40KB
-   - خروجی مدرن WebP با حفظ حداکثری شفافیت بصری و کاهش ۶۰ تا ۸۵ درصدی حجم.
+Visual Watermark Prevention:
+Providing prompt engineering guidelines and structural prompting instructions to prevent AI engines from generating corner logos, AI indicators, date stamps, or pixel signatures along image borders.
 
----
+Pure Raster Pixel Re-encoding:
+The Python script decodes images directly into raw pixels (Raw RGBA/RGB) and recompresses them into a pristine container without transferring a single byte of legacy container data or metadata.
 
-## ساختار مخزن
+Intelligent Compression & Web Dimension Standardization:
 
-```text
+Max Edge: 1200px (configurable)
+Content/Blog Images: Under 150KB
+Banners & Headers: Under 250KB
+Thumbnails: Under 40KB
+Modern WebP output delivering maximum visual fidelity with a 60% to 85% reduction in file size.
+Repository Structure
+text
 image-optimizer-cleaner/
 ├── .gitignore
 ├── README.md
@@ -43,23 +40,12 @@ image-optimizer-cleaner/
 └── references/
     ├── metadata-scrub-specs.md
     └── compression-standards.md
-```
-
----
-
-## راهنمای استفاده سریع
-
-### اجرای اسکریپت پایتون
-
-```bash
+Quick Start Guide
+Running the Python Script
+bash
 python adapters/python-script.py input.png -o output/clean.webp --preset blog
-```
-
-یا پردازش دسته‌جمعی یک پوشه:
-
-```bash
+Batch Processing a Directory:
+bash
 python adapters/python-script.py /path/to/images/ --preset content --max-dim 1200
-```
-
----
 از اسکیل حسین صادقی استفاده شده است. جهت استفاده و اطلاع از آپدیت اسکیل‌ها کانال تلگرام milanstudio_net را دنبال کنید.
+
