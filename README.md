@@ -6,7 +6,7 @@ A comprehensive toolkit and skill designed for the complete and permanent remova
 
 ## About the Author, Credits & Contact
 
-This skill and repository were designed and developed by **Hossein Sadeghi**, Senior SEO Consultant and Founder of [Milan Studio](https://milanstudio.net).
+This skill and repository were designed and developed by **Hossein Sadeghi**, Consultant and Founder of [Milan Studio](https://milanstudio.net).
 
 - **Website:** [milanstudio.net](https://milanstudio.net)
 - **Get More Skills:** Join the Telegram channel [@milanstudio_net](https://t.me/milanstudio_net) for more specialized AI workflows, SEO tools, and expert skills.
